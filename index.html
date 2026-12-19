@@ -38,6 +38,7 @@ padding:10px 22px;border-radius:6px}
 .btn:hover{text-decoration:none;opacity:.9}
 footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px;text-align:center}
 @media (max-width:600px){.book .cover{width:140px}.hero h1{font-size:32px}}
+.gc-count{color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
@@ -58,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
 <div class="info">
 <h2>門禁之後</h2>
 <div><span class="badge solid">已完結</span><span class="badge">商戰懸疑</span><span class="badge">都會愛情</span></div>
-<div class="stats">全 20 章 · 約 161,636 字 · 已完結 · 2026-12-15 上線</div>
+<div class="stats">全 20 章 · 約 161,636 字 · 已完結 · 2026-12-15 上線 · 累計瀏覽 <span class="gc-count" data-gc-code="balanceyeh-menjin-zhihou" data-gc-total>—</span> 次</div>
 <div class="synopsis">林守正，38 歲，安峻保全夜班組長。八年前他是警察，因為不肯在筆錄上改口，離開了警界；如今他守著台中七期鼎衡大樓的夜。<br><br>3 月 9 日深夜 23 點 52 分，十二樓會議室的門被打開，開門卡號 P-02——那是掛在他腰上的巡邏卡。那晚是他的班，他人在 B3。<br><br>一個守門的人，一個守不住公司的人。門禁之後的真相，要從一張不該開門的卡查起。</div>
 <a class="btn" href="https://balanceyeh.github.io/menjin-zhihou/">開始閱讀 →</a>
 </div>
@@ -68,13 +69,34 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
 <div class="info">
 <h2>她的清潔工</h2>
 <div><span class="badge solid">已完結</span><span class="badge">職場逆襲</span><span class="badge">都會愛情</span></div>
-<div class="stats">全 20 章 · 約 99,683 字 · 已完結 · 2026-12-08 上線</div>
+<div class="stats">全 20 章 · 約 99,683 字 · 已完結 · 2026-12-08 上線 · 累計瀏覽 <span class="gc-count" data-gc-code="balanceyeh-her-cleaner" data-gc-total>—</span> 次</div>
 <div class="synopsis">沈若瑜，35 歲，曜石科技執行長。江默，38 歲，夜班清潔工，前投行併購顧問、三年前被抹黑的吹哨人。<br><br>一場標案底價外洩，把女總裁和男清潔工綁在同一條船上：假帳、內鬼、董事會的罷免倒數，和一個從頂樓墜落的名字。<br><br>身分差距與旁人眼光之間，同盟能走多遠？</div>
 <a class="btn" href="https://balanceyeh.github.io/her-cleaner/">開始閱讀 →</a>
 </div>
 </div>
 </div>
 </div>
-<footer><div class="wrap">本站所有公司、機構、地名與人物均為虛構，如有雷同純屬巧合。<br>本站為 GitHub Pages 免費閱讀站，分享連結即可邀請朋友一起讀。</div></footer>
+<footer><div class="wrap">本站所有公司、機構、地名與人物均為虛構，如有雷同純屬巧合。<br>本站為 GitHub Pages 免費閱讀站，本站累計瀏覽 <span class="gc-count" data-gc-code="balanceyeh-novels" data-gc-total>—</span> 次，分享連結即可邀請朋友一起讀。</div></footer>
+<script data-goatcounter="https://balanceyeh-novels.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  function fillCount(code, path, el){
+    var r = new XMLHttpRequest();
+    r.addEventListener('load', function(){
+      try { el.textContent = JSON.parse(this.responseText).count; }
+      catch (e) { el.textContent = '—'; }
+    });
+    r.addEventListener('error', function(){ el.textContent = '—'; });
+    r.open('GET', 'https://' + code + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json');
+    r.send();
+  }
+  var els = document.querySelectorAll('[data-gc-code]');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var path = el.getAttribute('data-gc-path') || (el.hasAttribute('data-gc-total') ? 'TOTAL' : location.pathname);
+    fillCount(el.getAttribute('data-gc-code'), path, el);
+  }
+})();
+</script>
 </body>
 </html>
